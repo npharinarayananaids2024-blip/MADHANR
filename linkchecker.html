@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cyber Link Scanner</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Orbitron', sans-serif;
+      background: radial-gradient(circle at top, #020617, #000);
+      color: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .scanner {
+      background: rgba(2, 6, 23, 0.85);
+      border: 2px solid #22d3ee;
+      box-shadow: 0 0 25px #22d3ee;
+      border-radius: 14px;
+      padding: 30px;
+      width: 420px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      color: #22d3ee;
+      text-shadow: 0 0 10px #22d3ee;
+    }
+
+    p {
+      font-size: 12px;
+      opacity: 0.8;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      background: #020617;
+      border: 2px solid #38bdf8;
+      border-radius: 10px;
+      color: #e5e7eb;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus {
+      box-shadow: 0 0 10px #38bdf8;
+    }
+
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #22d3ee, #38bdf8);
+      color: #020617;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    button:hover {
+      transform: scale(1.03);
+    }
+
+    .result {
+      margin-top: 18px;
+      font-size: 16px;
+      min-height: 22px;
+    }
+
+    .safe {
+      color: #22c55e;
+      text-shadow: 0 0 8px #22c55e;
+    }
+
+    .unsafe {
+      color: #ef4444;
+      text-shadow: 0 0 8px #ef4444;
+    }
+
+    .scan-line {
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, #22d3ee, transparent);
+      margin: 15px 0;
+      animation: scan 1.5s infinite;
+    }
+
+    @keyframes scan {
+      0% { opacity: 0.2; }
+      50% { opacity: 1; }
+      100% { opacity: 0.2; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scanner">
+    <h1> LINK CHECKER</h1>
+    <p> >>>>SCAN URLs <<<<</p>
+
+    <input type="text" id="urlInput" placeholder="Paste link here...">
+    <button onclick="checkLink()">SCAN LINK</button>
+
+    <div class="scan-line"></div>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function checkLink() {
+      const url = document.getElementById("urlInput").value.trim();
+      const result = document.getElementById("result");
+
+      if (!url) {
+        result.textContent = "NO TARGET DETECTED";
+        result.className = "result unsafe";
+        return;
+      }
+
+      const dangerousWords = ["phishing", "malware", "virus", "hack"];
+
+      const isUnsafe = dangerousWords.some(word =>
+        url.toLowerCase().includes(word)
+      );
+
+      if (isUnsafe) {
+        result.textContent = "⚠️ THREAT DETECTED";
+        result.className = "result unsafe";
+      } else {
+        result.textContent = "✅ YOUR LINK IS SAFE";
+        result.className = "result safe";
+      }
+    }
+  </script>
+
+</body>
+</html>
